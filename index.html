@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Chotu 🎂</title>
+  <meta name="description" content="A special birthday surprise for Chotu — filled with love, messages, and joy!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --pink-light: #fce4ec;
+      --pink-blush: #f8bbd9;
+      --pink-rose: #f48fb1;
+      --pink-deep: #e91e8c;
+      --pink-soft: #fdf0f6;
+      --gold: #f5c842;
+      --white: #ffffff;
+      --text-dark: #5a3250;
+      --text-mid: #8d5474;
+      --shadow: rgba(233, 30, 140, 0.15);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #fce4ec 0%, #fdf0f6 40%, #fce4ec 70%, #fde8f3 100%);
+      background-attachment: fixed;
+      overflow: hidden;
+    }
+
+    /* ── FLOATING BACKGROUND HEARTS ── */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.18;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0.18;
+      }
+
+      100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ── SCREENS ── */
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96);
+    }
+
+    /* ══════════════════════════════════════
+       SCREEN 1 — COUNTDOWN
+    ══════════════════════════════════════ */
+    #screen-countdown {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .countdown-label {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.2rem, 4vw, 1.8rem);
+      color: var(--pink-rose);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeSlideDown 0.8s ease 0.3s forwards;
+    }
+
+    .countdown-number {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(7rem, 25vw, 14rem);
+      font-weight: 700;
+      color: var(--pink-deep);
+      text-shadow: 0 4px 30px rgba(233, 30, 140, 0.3), 0 0 60px rgba(244, 143, 177, 0.4);
+      line-height: 1;
+      opacity: 0;
+      transform: scale(0.3);
+      transition: none;
+    }
+
+    .countdown-number.pop {
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .countdown-number.shrink {
+      animation: shrinkOut 0.35s ease-in forwards;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-5deg);
+      }
+
+      60% {
+        opacity: 1;
+        transform: scale(1.15) rotate(2deg);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes shrinkOut {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.6);
+      }
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ══════════════════════════════════════
+       SCREEN 2 — BIRTHDAY POPUP
+    ══════════════════════════════════════ */
+    #screen-popup {
+      padding: 1rem;
+    }
+
+    .popup-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 2px solid rgba(244, 143, 177, 0.4);
+      border-radius: 32px;
+      padding: clamp(2rem, 6vw, 3.5rem) clamp(1.5rem, 6vw, 4rem);
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 80px var(--shadow), 0 4px 20px rgba(0, 0, 0, 0.06);
+      position: relative;
+      overflow: visible;
+      animation: cardEntry 0.8s cubic-bezier(0.34, 1.46, 0.64, 1) forwards;
+    }
+
+    @keyframes cardEntry {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.88);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .popup-emoji {
+      font-size: clamp(3rem, 10vw, 5rem);
+      display: block;
+      animation: bounce 1.5s ease infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    .popup-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.2rem, 7vw, 3.8rem);
+      font-weight: 700;
+      color: var(--pink-deep);
+      line-height: 1.2;
+      margin: 0.5rem 0 0.4rem;
+      text-shadow: 0 2px 12px rgba(233, 30, 140, 0.2);
+    }
+
+    .popup-subtitle {
+      font-size: clamp(0.9rem, 3vw, 1.1rem);
+      color: var(--text-mid);
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+
+    /* Floating sparkles around card */
+    .sparkle {
+      position: absolute;
+      font-size: 1.3rem;
+      pointer-events: none;
+      animation: sparkleFloat 2.5s ease-in-out infinite;
+    }
+
+    .sparkle:nth-child(1) {
+      top: -18px;
+      left: 20%;
+      animation-delay: 0s;
+    }
+
+    .sparkle:nth-child(2) {
+      top: -12px;
+      right: 18%;
+      animation-delay: 0.5s;
+    }
+
+    .sparkle:nth-child(3) {
+      bottom: -14px;
+      left: 15%;
+      animation-delay: 1s;
+    }
+
+    .sparkle:nth-child(4) {
+      bottom: -10px;
+      right: 12%;
+      animation-delay: 1.5s;
+    }
+
+    .sparkle:nth-child(5) {
+      top: 40%;
+      left: -18px;
+      animation-delay: 0.8s;
+    }
+
+    .sparkle:nth-child(6) {
+      top: 30%;
+      right: -16px;
+      animation-delay: 0.3s;
+    }
+
+    @keyframes sparkleFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+
+      50% {
+        transform: translateY(-8px) scale(1.2) rotate(15deg);
+        opacity: 0.7;
+      }
+    }
+
+    /* Popup buttons */
+    .popup-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      border: none;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.15);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover::before {
+      opacity: 1;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 10px 30px rgba(233, 30, 140, 0.35);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gift {
+      background: linear-gradient(135deg, #f48fb1, var(--pink-deep));
+      box-shadow: 0 6px 20px rgba(233, 30, 140, 0.3);
+    }
+
+    .btn-message {
+      background: linear-gradient(135deg, #f5c842, #e8a020);
+      box-shadow: 0 6px 20px rgba(245, 200, 66, 0.4);
+    }
+
+    .btn-nav {
+      background: linear-gradient(135deg, #f48fb1, var(--pink-deep));
+      box-shadow: 0 6px 18px rgba(233, 30, 140, 0.25);
+      padding: 0.65rem 1.6rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-nav:disabled {
+      background: linear-gradient(135deg, #e0c4ce, #c9a0b0);
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none !important;
+      filter: none !important;
+    }
+
+    .btn-nav:disabled::before {
+      display: none;
+    }
+
+    /* ══════════════════════════════════════
+       SCREEN 3 — MESSAGES
+    ══════════════════════════════════════ */
+    #screen-messages {
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .messages-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      font-weight: 700;
+      color: var(--pink-deep);
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 10px rgba(233, 30, 140, 0.2);
+      animation: fadeSlideDown 0.6s ease both;
+    }
+
+    .message-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(244, 143, 177, 0.45);
+      border-radius: 24px;
+      padding: clamp(1.5rem, 5vw, 2.5rem) clamp(1.2rem, 5vw, 2.5rem);
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 16px 60px var(--shadow), 0 2px 12px rgba(0, 0, 0, 0.05);
+      position: relative;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .message-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #f48fb1, var(--pink-deep), #f5c842, var(--pink-deep), #f48fb1);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    .message-heart {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+      animation: heartbeat 1.2s ease infinite;
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.2);
+      }
+    }
+
+    .message-text {
+      font-size: clamp(1rem, 3.5vw, 1.2rem);
+      color: var(--text-dark);
+      line-height: 1.75;
+      font-weight: 600;
+      font-style: italic;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .message-text.fade-out {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    .message-text.fade-in {
+      opacity: 0;
+      transform: translateX(20px);
+      animation: slideIn 0.4s ease forwards;
+    }
+
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .message-controls {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-top: 1.4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .msg-counter {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.2rem;
+      color: var(--text-mid);
+      font-weight: 600;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: none;
+      border: 2px solid rgba(244, 143, 177, 0.6);
+      border-radius: 50px;
+      color: var(--pink-rose);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.4rem 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: all 0.25s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(244, 143, 177, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* ── Gift pop animation overlay ── */
+    .gift-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(252, 228, 236, 0.4);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .gift-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .gift-burst {
+      font-size: 7rem;
+      animation: giftPop 0.6s cubic-bezier(0.34, 1.6, 0.64, 1);
+    }
+
+    @keyframes giftPop {
+      from {
+        transform: scale(0) rotate(-30deg);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 480px) {
+      .popup-buttons {
+        gap: 0.7rem;
+      }
+
+      .btn {
+        padding: 0.7rem 1.4rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating background hearts -->
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <!-- Gift overlay -->
+  <div class="gift-overlay" id="giftOverlay">
+    <span class="gift-burst">🎁</span>
+  </div>
+
+  <!-- ════════════════════════════════
+     SCREEN 1 — COUNTDOWN
+════════════════════════════════ -->
+  <section class="screen" id="screen-countdown">
+    <div>
+      <p class="countdown-label">✨ Something special is coming… ✨</p>
+      <div class="countdown-number" id="countdown-num">3</div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+     SCREEN 2 — BIRTHDAY POPUP
+════════════════════════════════ -->
+  <section class="screen hidden" id="screen-popup">
+    <div class="popup-card">
+      <span class="sparkle">✨</span>
+      <span class="sparkle">💖</span>
+      <span class="sparkle">🌸</span>
+      <span class="sparkle">⭐</span>
+      <span class="sparkle">💕</span>
+      <span class="sparkle">🌟</span>
+
+      <span class="popup-emoji">🎂</span>
+      <h1 class="popup-title">Happy Birthday<br>Chinya ...😀 🎉</h1>
+      <p class="popup-subtitle">May your day be as magical as you are 💖</p>
+
+      <div class="popup-buttons">
+        <button class="btn btn-gift" id="btn-skip" onclick="goToMessages()">⏭️ Skip</button>
+        <button class="btn btn-message" id="btn-message" onclick="goToMessages()">💌 Message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+     SCREEN 3 — MESSAGES
+════════════════════════════════ -->
+  <section class="screen hidden" id="screen-messages">
+    <div style="display:flex; flex-direction:column; align-items:center; width:100%; max-width:580px;">
+      <h2 class="messages-title">💌 Something for You</h2>
+
+      <div class="message-card">
+        <div class="message-heart">💗</div>
+        <p class="message-text" id="msg-text"></p>
+      </div>
+
+      <div class="message-controls">
+        <button class="btn btn-nav" id="btn-prev" onclick="changeMessage(-1)">← Prev</button>
+        <span class="msg-counter" id="msg-counter">1 / 5</span>
+        <button class="btn btn-nav" id="btn-next" onclick="changeMessage(1)">Next →</button>
+      </div>
+
+      <button class="back-btn" onclick="goToPopup()">← Back to Birthday Card</button>
+    </div>
+  </section>
+
+  <script>
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    // 🎀 MESSAGES — Edit these!
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    const messages = [
+      "...it's a day of the strongest and the cutesttt 🎀 person in my life... Wishing you a happiest birthday my Dear...🎂🎂 ",
+      `I admire.. you the most for your kind 😊, supportive 🥰, caring and soft spoken nature , on top of that your ability to keep your own problem aside and show up with a adorable smile ....that is sooo crazyyyy about you , kabhi kabhi sochta huu bhagwan ne konsa algo use kia isko Tereko banate wakt 😅 also you are epitome of positivityyy ✨
+
+`,
+
+      `The best part of you in my life is that.... You have actually taught me how to live life,  talking to you  gives me a whole new perspective of how things are 😇 I am grateful for that... This hasn't happened to me before you are  the first one to do that and I want this forever ...🥹 I still remember those talks you explaining how things really are... Especially woah new year wala voice note that was amazing!!!! That time you showed your forgiving nature 🫶 I wasn't deserving that 😅 but still God has gifted me Kohinoor 💎`,
+
+      "Thankkkk youuu so much for understanding me , listening to me  helping me out , most importantly being there always for me 🥹🫶.... And special thanks ✨ mereko jhelti hai isiliye 😅 woah tu he kar sakti hai , hattss off 🤠 legend!!!",
+
+      "I always pray to god 🙏 for your Hyper Success 💫 Happiness 😊 health 💪 and just get free from all sort of problemss you are facing ...bichari lagti hai usse 🙂 also a little assurance from my side whichever problem you are facing, I AM ALWAYS THERE WITH YOU  👍",
+
+      "Ahh... Ones again  wishing you happiest birthday 🎂 korean paglu 💕 one day you will definitely meet V 😜🫰most importantly keeeep smilling always  sacchi teri smile Gulam jam wali hai 😊",
+    ];
+
+    // ── State
+    let currentMsg = 0;
+
+    // ── Confetti config
+    const pinkConfetti = {
+      particleCount: 140,
+      spread: 90,
+      origin: { y: 0.55 },
+      colors: ['#f48fb1', '#e91e8c', '#fce4ec', '#f5c842', '#ffffff', '#fde8f3', '#f8bbd9'],
+      scalar: 1.1,
+      gravity: 0.9,
+    };
+
+    function fireConfetti() {
+      confetti({ ...pinkConfetti, origin: { x: 0.3, y: 0.6 } });
+      setTimeout(() => confetti({ ...pinkConfetti, origin: { x: 0.7, y: 0.6 } }), 200);
+      setTimeout(() => confetti({ ...pinkConfetti, origin: { x: 0.5, y: 0.4 }, angle: 90 }), 400);
+    }
+
+    // ── SCREEN TRANSITIONS ──
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => {
+        s.classList.add('hidden');
+      });
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.style.transform = '';
+    }
+
+    // ── GIFT button ──
+    function triggerGift() {
+      const overlay = document.getElementById('giftOverlay');
+      overlay.classList.add('active');
+      fireConfetti();
+      setTimeout(() => {
+        confetti({ ...pinkConfetti, angle: 60, origin: { x: 0, y: 0.6 } });
+        confetti({ ...pinkConfetti, angle: 120, origin: { x: 1, y: 0.6 } });
+      }, 300);
+      setTimeout(() => overlay.classList.remove('active'), 1400);
+    }
+
+    // ── MESSAGE screen ──
+    function goToMessages() {
+      currentMsg = 0;
+      renderMessage(false);
+      showScreen('screen-messages');
+    }
+
+    function goToPopup() {
+      showScreen('screen-popup');
+    }
+
+    function renderMessage(animate) {
+      const textEl = document.getElementById('msg-text');
+      const counter = document.getElementById('msg-counter');
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+
+      if (animate) {
+        textEl.classList.add('fade-out');
+        setTimeout(() => {
+          textEl.textContent = messages[currentMsg];
+          textEl.classList.remove('fade-out');
+          textEl.classList.remove('fade-in');
+          void textEl.offsetWidth; // force reflow
+          textEl.classList.add('fade-in');
+        }, 380);
+      } else {
+        textEl.textContent = messages[currentMsg];
+      }
+
+      counter.textContent = `${currentMsg + 1} / ${messages.length}`;
+      prevBtn.disabled = currentMsg === 0;
+      nextBtn.disabled = currentMsg === messages.length - 1;
+    }
+
+    function changeMessage(dir) {
+      const newIdx = currentMsg + dir;
+      if (newIdx < 0 || newIdx >= messages.length) return;
+      currentMsg = newIdx;
+      renderMessage(true);
+    }
+
+    // ── FLOATING BACKGROUND HEARTS ──
+    (function spawnBgHearts() {
+      const container = document.getElementById('bgHearts');
+      const emojis = ['💗', '🌸', '💕', '✨', '⭐', '💖', '🌷', '💓'];
+      for (let i = 0; i < 20; i++) {
+        const el = document.createElement('span');
+        el.className = 'bg-heart';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (8 + Math.random() * 12) + 's';
+        el.style.animationDelay = (Math.random() * -15) + 's';
+        el.style.fontSize = (1 + Math.random() * 1.4) + 'rem';
+        container.appendChild(el);
+      }
+    })();
+
+    // ── COUNTDOWN SEQUENCE ──
+    (function startCountdown() {
+      const numEl = document.getElementById('countdown-num');
+      const steps = [3, 2, 1];
+      let i = 0;
+
+      function show(n) {
+        numEl.textContent = n;
+        numEl.className = 'countdown-number';
+        void numEl.offsetWidth;
+        numEl.classList.add('pop');
+      }
+
+      function cycle() {
+        if (i >= steps.length) {
+          // All done — confetti + switch screen
+          numEl.classList.remove('pop');
+          numEl.classList.add('shrink');
+          fireConfetti();
+          setTimeout(() => {
+            showScreen('screen-popup');
+            fireConfetti();
+          }, 500);
+          return;
+        }
+        show(steps[i]);
+        i++;
+        // After pop animation shows for ~1s, shrink then next
+        setTimeout(() => {
+          numEl.classList.remove('pop');
+          void numEl.offsetWidth;
+          numEl.classList.add('shrink');
+          setTimeout(cycle, 380);
+        }, 950);
+      }
+
+      // Start after a tiny delay for the label animation
+      setTimeout(cycle, 900);
+    })();
+  </script>
+</body>
+
+</html>
